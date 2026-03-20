@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Symbiosis – Admission Registration</title>
+
+  <!-- ✅ External CSS -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- ✅ Internal CSS — page-specific styles only -->
+  <style>
+    /* Banner badge — unique to this page */
+    .form-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+      letter-spacing: 0.06em;
+    }
+
+    /* Inline "REQUIRED" tag shown beside field labels */
+    .tag {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 10px;
+      vertical-align: middle;
+      margin-left: 6px;
+      letter-spacing: 0.06em;
+    }
+
+    .tag-req {
+      background: #fce7f3;
+      color: var(--rose);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════
+       HEADER BANNER
+       ══════════════════════════════════════ -->
+  <header class="banner">
+    <div class="form-badge">🎓 Academic Year 2025–26</div>
+    <div class="banner-top">
+      <div class="emblem">S</div>
+      <div class="banner-title">
+        <h1>Symbiosis International University</h1>
+        <p>Pune, Maharashtra · Est. 1971</p>
+      </div>
+    </div>
+    <h2>Admission <em>Registration</em> Form</h2>
+  </header>
+
+  <!-- Gradient accent bar -->
+  <div class="accent-bar"></div>
+
+  <!-- ══════════════════════════════════════
+       FORM CARD
+       ══════════════════════════════════════ -->
+  <main class="card">
+
+    <!-- Progress Bar -->
+    <div class="prog-wrap">
+      <div class="prog-head">
+        <span>🚀 Profile completion</span>
+        <span id="progLabel">0%</span>
+      </div>
+      <div class="prog-bg">
+        <div class="prog-fill" id="progFill"></div>
+      </div>
+    </div>
+
+    <form id="regForm" novalidate>
+
+      <!-- ── Section 1: Personal Information ── -->
+      <div class="section-label">👤 Personal Information</div>
+
+      <!-- Full Name -->
+      <div class="field">
+        <label for="fullName">
+          Full Name <span class="req">*</span>
+          <span class="tag tag-req">REQUIRED</span>
+        </label>
+        <div class="inp-wrap">
+          <input
+            type="text"
+            id="fullName"
+            class="inp"
+            placeholder="e.g. Ananya Sharma"
+            autocomplete="name"
+          />
+          <span class="inp-icon">🧑</span>
+        </div>
+        <div class="msg e" id="nameErr">⚠️ At least 3 letters, no numbers or symbols.</div>
+        <div class="msg s" id="nameOk">✅ Name looks great!</div>
+      </div>
+
+      <!-- Email ID -->
+      <div class="field">
+        <label for="emailId">
+          Email ID <span class="req">*</span>
+          <span class="tag tag-req">REQUIRED</span>
+        </label>
+        <div class="inp-wrap">
+          <input
+            type="email"
+            id="emailId"
+            class="inp"
+            placeholder="e.g. ananya@example.com"
+            autocomplete="email"
+          />
+          <span class="inp-icon">✉️</span>
+        </div>
+        <div class="msg e" id="emailErr">⚠️ Enter a valid email address.</div>
+        <div class="msg s" id="emailOk">✅ Valid email!</div>
+      </div>
+
+      <hr class="div" />
+
+      <!-- ── Section 2: Account Security ── -->
+      <div class="section-label teal-label">🔒 Account Security</div>
+
+      <div class="two-col">
+
+        <!-- Password -->
+        <div class="field">
+          <label for="pwd">Password <span class="req">*</span></label>
+          <div class="inp-wrap">
+            <input
+              type="password"
+              id="pwd"
+              class="inp"
+              placeholder="Min 8 characters"
+            />
+            <button
+              type="button"
+              class="toggle-btn"
+              onclick="togglePwd('pwd', this)"
+              title="Show / hide password"
+            >👁️</button>
+          </div>
+          <!-- Password strength meter -->
+          <div class="str-wrap" id="strWrap">
+            <div class="str-bg">
+              <div class="str-fill" id="strFill"></div>
+            </div>
+            <div class="str-txt" id="strTxt"></div>
+          </div>
+          <div class="msg e" id="pwdErr">⚠️ Min 8 chars, uppercase, number &amp; symbol.</div>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="field">
+          <label for="cpwd">Confirm Password <span class="req">*</span></label>
+          <div class="inp-wrap">
+            <input
+              type="password"
+              id="cpwd"
+              class="inp"
+              placeholder="Re-enter password"
+            />
+            <button
+              type="button"
+              class="toggle-btn"
+              onclick="togglePwd('cpwd', this)"
+              title="Show / hide password"
+            >👁️</button>
+          </div>
+          <div class="msg e" id="cpwdErr">⚠️ Passwords don't match.</div>
+          <div class="msg s" id="cpwdOk">✅ Passwords match!</div>
+        </div>
+
+      </div><!-- /.two-col -->
+
+      <hr class="div" />
+
+      <!-- ── Section 3: Profile Details ── -->
+      <div class="section-label rose-label">🌸 Profile Details</div>
+
+      <!-- Gender (Checkbox chips) -->
+      <div class="field">
+        <label>
+          Gender <span class="req">*</span>
+          <span class="tag tag-req">REQUIRED</span>
+        </label>
+        <div class="gender-row">
+          <label class="g-chip">
+            <input type="checkbox" name="gender" value="Male"           onchange="handleGender(this)" />
+            Male
+          </label>
+          <label class="g-chip">
+            <input type="checkbox" name="gender" value="Female"         onchange="handleGender(this)" />
+            Female
+          </label>
+          <label class="g-chip">
+            <input type="checkbox" name="gender" value="Non-Binary"     onchange="handleGender(this)" />
+            Non-Binary
+          </label>
+          <label class="g-chip">
+            <input type="checkbox" name="gender" value="Prefer not say" onchange="handleGender(this)" />
+            Prefer not to say
+          </label>
+        </div>
+        <div class="msg e" id="genderErr">⚠️ Please select a gender option.</div>
+      </div>
+
+      <!-- Course (Dropdown) -->
+      <div class="field">
+        <label for="course">
+          Course <span class="req">*</span>
+          <span class="tag tag-req">REQUIRED</span>
+        </label>
+        <select id="course" class="inp">
+          <option value="">— Select a Programme —</option>
+          <optgroup label="Undergraduate">
+            <option value="bca">BCA – Computer Applications</option>
+            <option value="bba">BBA – Business Administration</option>
+            <option value="bcom">B.Com – Commerce</option>
+            <option value="bsc-it">BSc IT – Information Technology</option>
+            <option value="bsc-cs">BSc CS – Computer Science</option>
+          </optgroup>
+          <optgroup label="Postgraduate">
+            <option value="mca">MCA – Computer Applications</option>
+            <option value="mba">MBA – Business Administration</option>
+            <option value="msc-cs">MSc Computer Science</option>
+            <option value="mtech">M.Tech – Technology</option>
+          </optgroup>
+          <optgroup label="Doctoral">
+            <option value="phd-cs">PhD – Computer Science</option>
+            <option value="phd-mgmt">PhD – Management</option>
+          </optgroup>
+        </select>
+        <div class="msg e" id="courseErr">⚠️ Please select a course.</div>
+      </div>
+
+      <!-- Submit -->
+      <button type="submit" class="btn-submit">Submit Application →</button>
+
+      <p class="terms">
+        By submitting you agree to Symbiosis'
+        <a href="#">Terms of Admission</a> &amp;
+        <a href="#">Privacy Policy</a>.
+      </p>
+
+    </form>
+  </main>
+
+  <!-- ══════════════════════════════════════
+       SUCCESS OVERLAY
+       ══════════════════════════════════════ -->
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true">
+    <div class="overlay-card">
+      <span class="ov-icon">🎓</span>
+      <h3>Application Submitted!</h3>
+      <p>
+        Thank you for applying to<br />
+        <strong>Symbiosis International University.</strong><br />
+        A confirmation will be sent to your registered email.
+      </p>
+      <button class="btn-done" onclick="closeOverlay()">Done</button>
+    </div>
+  </div>
+
+  <!-- ✅ External JavaScript -->
+  <script src="script.js"></script>
+
+</body>
+</html>
