@@ -1,29 +1,5 @@
-"""
-================================================================
-  test_symbiosis_form.py  —  Selenium Test Suite
-  Symbiosis International University · Admission Form
-
-  Test Cases : 7
-  Browser    : Chrome (headless)
-  Framework  : Python unittest + Selenium WebDriver
-
-  HOW TO RUN
-  ──────────
-  1. Install dependencies:
-       pip install selenium
-
-  2. Make sure chromedriver is installed and in your PATH.
-     (Or install via:  pip install webdriver-manager)
-
-  3. Place this file in the same folder as index.html, then run:
-       python test_symbiosis_form.py
-
-     OR run with pytest for a nicer output:
-       pytest test_symbiosis_form.py -v
-================================================================
-"""
-
 import os
+import sys
 import time
 import unittest
 
@@ -55,7 +31,16 @@ class BaseTest(unittest.TestCase):
     def setUpClass(cls):
         """Launch Chrome once for the whole test suite."""
         options = Options()
-        # options.add_argument("--headless")            # remove for visual run
+        
+        # JENKINS INTEGRATION:
+        # Jenkins runs without a graphical desktop. We automatically enable
+        # --headless mode when the script detects it's running inside Jenkins.
+        if os.getenv("JENKINS_HOME") or os.getenv("WORKSPACE"):
+            options.add_argument("--headless")
+        else:
+            # options.add_argument("--headless")            # remove for visual run
+            pass
+            
         options.add_argument("--no-sandbox")
         options.add_argument("--disable-dev-shm-usage")
         options.add_argument("--window-size=1280,900")
@@ -138,9 +123,9 @@ class BaseTest(unittest.TestCase):
         self.choose_course("mba")
 
 
-# ══════════════════════════════════════════════════════════════════════
+
 #  TEST CASES
-# ══════════════════════════════════════════════════════════════════════
+
 
 class TC01_PageLoad(BaseTest):
     """
@@ -347,6 +332,7 @@ class TC07_SuccessSubmitAndReset(BaseTest):
 
 
 # ── Entry Point ────────────────────────────────────────────────────────
+
 if __name__ == "__main__":
     loader = unittest.TestLoader()
     suite  = unittest.TestSuite()
@@ -363,4 +349,11 @@ if __name__ == "__main__":
         suite.addTests(loader.loadTestsFromTestCase(test_class))
 
     runner = unittest.TextTestRunner(verbosity=2)
-    runner.run(suite)
+    result = runner.run(suite)
+
+    # JENKINS INTEGRATION:
+    # We must explicitly tell the operating system if the tests failed.
+    # Without this, Jenkins will always show "Success" even if 7/7 tests fail!
+    if not result.wasSuccessful():
+        sys.exit(1)  # 1 means Error/Failure so Jenkins marks build as RED
+    sys.exit(0)      # 0 means Success so Jenkins marks build as GREEN
